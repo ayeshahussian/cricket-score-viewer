@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Cricket Scores</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .score {
+            background: #eee;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-left: 5px solid #333;
+        }
+        .score-title {
+            font-weight: bold;
+        }
+        .score-link {
+            display: block;
+            margin-top: 10px;
+            text-decoration: none;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Live Cricket Scores</h1>
+        {% for entry in entries %}
+            <div class="score">
+                <div class="score-title">{{ entry.title }}</div>
+                <div class="score-summary">{{ entry.summary }}</div>
+                <a class="score-link" href="{{ entry.link }}" target="_blank" rel="noopener noreferrer">More Info</a>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
